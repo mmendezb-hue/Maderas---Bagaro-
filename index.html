@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maderas Bagaro</title>
+<meta name="claude:search" content="Sitio web corporativo y catálogo B2B de una empresa forestal y maderera chilena de pino radiata. Se navega por líneas de producto, se filtra por grado y terminación, se abren fichas técnicas y se arma una lista de cotización en un cajón lateral. Estilo editorial luminoso con fotografía real de aserradero, bosques y planta industrial, verde bosque y tono pino.">
+<meta name="description" content="Agrícola y Forestal Bagaro: producción, remanufactura y exportación de madera de pino radiata desde 1955. Madera aserrada, cepillada, molduras, finger joint y servicios de maquila.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tailwind.css">
+<style>
+:root{color-scheme:light}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:Jost,system-ui,sans-serif;background:#FAF9F6;color:#1C1E1D;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.01em}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+:focus-visible{outline:2px solid #C89D6C;outline-offset:3px}
+/* hero */
+.hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.hero>.slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,19,.72) 0%,rgba(14,26,19,.35) 55%,rgba(14,26,19,.1) 100%)}
+.dot{width:28px;height:2px;background:rgba(255,255,255,.45);transition:all .3s}
+.dot[aria-current=true]{background:#C89D6C;width:56px}
+/* dropdown */
+.dd{opacity:0;visibility:hidden;transform:translateY(8px);transition:all .2s}
+.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:none}
+/* product card */
+.pcard .alt{opacity:0;transition:opacity .5s}
+.pcard:hover .alt,.pcard:focus-within .alt{opacity:1}
+.pcard img{transition:transform .8s ease}
+.pcard:hover img{transform:scale(1.04)}
+.line-card img{transition:transform 1s ease}
+.line-card:hover img{transform:scale(1.06)}
+/* swatches */
+.sw{width:88px;height:88px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s}
+.swatch-btn[aria-pressed=true] .sw{box-shadow:0 0 0 3px #FAF9F6,0 0 0 5px #1E3F2B;transform:scale(1.04)}
+.swatch-btn:hover .sw{transform:scale(1.06)}
+.g-clear{background:repeating-linear-gradient(100deg,#f3e3c8 0 9px,#efdcbc 9px 13px,#f6e8d0 13px 24px)}
+.g-csb{background:radial-gradient(ellipse 10px 6px at 62% 40%,#b98a57 0 40%,transparent 70%),repeating-linear-gradient(95deg,#ecd3ad 0 7px,#e2c497 7px 10px,#f0dab8 10px 19px)}
+.g-kd{background:repeating-linear-gradient(92deg,#d9ad73 0 6px,#cb9a5f 6px 9px,#e1b985 9px 17px)}
+.g-fj{background:linear-gradient(90deg,transparent 47%,rgba(0,0,0,.07) 47% 48%,transparent 48%),linear-gradient(#fbfaf7,#efede7)}
+.g-bruta{background:repeating-linear-gradient(80deg,#b88a58 0 4px,#a0743f 4px 6px,#c49866 6px 12px,#94683a 12px 13px)}
+/* drawer & modal */
+.drawer{transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.veil{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.veil.open{opacity:1;visibility:visible}
+.modal-panel{transform:translateY(16px) scale(.98);opacity:0;transition:all .3s}
+.modal.open .modal-panel{transform:none;opacity:1}
+.toast{transform:translateY(160%);visibility:hidden;transition:transform .35s,visibility .35s}
+.toast.show{transform:none;visibility:visible}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.mobile-nav{transform:translateX(-100%);transition:transform .35s}
+.mobile-nav.open{transform:none}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}
+.acc.open .acc-body{grid-template-rows:1fr}
+.acc.open .acc-ic{transform:rotate(45deg)}
+input,select,textarea{font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP BAR -->
+<div class="bg-forest text-white/90">
+  <div class="max-w-site mx-auto px-4 sm:px-6 h-9 flex items-center justify-center overflow-hidden">
+    <p class="eyebrow !text-[10.5px] sm:!text-[11px] whitespace-nowrap truncate" data-i18n="topbar"><span class="sm:hidden">Pino radiata <span class="text-pine mx-1.5">|</span> FSC® <span class="text-pine mx-1.5">|</span> Exportación</span><span class="hidden sm:inline">Producción y exportación de madera de pino radiata <span class="text-pine mx-2">|</span> Certificación FSC® <span class="text-pine mx-2">|</span> Despachos nacionales e internacionales</span></p>
+  </div>
+</div>
+
+<!-- 2. HEADER -->
+<header id="top" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur border-b border-line">
+  <div class="max-w-site mx-auto px-4 sm:px-6 h-[72px] flex items-center gap-4">
+    <button id="menuBtn" class="lg:hidden -ml-2 w-11 h-11 grid place-items-center" aria-label="Abrir menú" aria-controls="mobileNav" aria-expanded="false">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h16M3 11h16M3 16h16"/></svg>
+    </button>
+    <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="Maderas Bagaro, inicio">
+      <svg class="w-9 h-9 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 48 44" aria-hidden="true"><g stroke="#3B2A17" stroke-width="1.3" stroke-linejoin="round"><path d="M24 2 30.5 13h-13Z" fill="#C9974F"/><path d="M16 17h16l5.5 9.5h-27Z" fill="#B98443"/><path d="M8.5 30h31l6 11H2.5Z" fill="#C9974F"/></g><path d="M23 18.5h2M13 35h3M30 34h4" stroke="#8A5A2B" stroke-width=".8"/><path d="m12.5 30.5 8 8L41 11" fill="none" stroke="#08795B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="leading-none"><span class="block font-[Jost] font-bold text-[#782F1A] text-[25px] sm:text-[30px] tracking-[.01em] leading-[.9]">Bagaro</span><span class="flex items-center gap-1.5 mt-1"><span class="h-[3px] flex-1 bg-[#08795B]"></span><span class="text-[#08795B] text-[12px] sm:text-[13px] tracking-[.14em] leading-none">Maderas</span></span></span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-1 mx-auto text-[14.5px]" aria-label="Principal">
+      <div class="has-dd relative">
+        <a href="#catalogo" class="px-3 py-6 inline-flex items-center gap-1 hover:text-forest" data-i18n="nav.productos">Productos</a>
+        <div class="dd absolute left-1/2 -translate-x-1/2 top-full pt-0 w-[620px]">
+          <div class="bg-white border border-line shadow-xl shadow-black/5 grid grid-cols-[1fr_220px]">
+            <ul class="p-6 grid gap-1" id="ddProducts"></ul>
+            <a href="#catalogo" class="relative block overflow-hidden">
+              <img src="img/bagaro7-sm.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute inset-0 bg-gradient-to-t from-forest/85 to-transparent"></span>
+              <span class="absolute bottom-4 left-4 right-4 text-white font-serif text-lg leading-tight" data-i18n="nav.vercat">Ver catálogo completo →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="has-dd relative">
+        <a href="#servicios" class="px-3 py-6 inline-flex items-center gap-1 hover:text-forest" data-i18n="nav.servicios">Servicios</a>
+        <div class="dd absolute left-1/2 -translate-x-1/2 top-full w-[300px]">
+          <ul class="bg-white border border-line shadow-xl shadow-black/5 p-5 grid gap-1" id="ddServices"></ul>
+        </div>
+      </div>
+      <a href="#certificaciones" class="px-3 py-6 hover:text-forest" data-i18n="nav.sust">Sustentabilidad</a>
+      <a href="#historia" class="px-3 py-6 hover:text-forest" data-i18n="nav.hist">Nuestra Historia</a>
+      <a href="#contacto" class="px-3 py-6 hover:text-forest" data-i18n="nav.contacto">Contacto</a>
+    </nav>
+
+    <div class="ml-auto lg:ml-0 flex items-center gap-0.5 sm:gap-2 shrink-0">
+      <button id="searchBtn" class="w-11 h-11 grid place-items-center hover:text-forest" aria-label="Buscar productos o medidas">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 4.5 4.5"/></svg>
+      </button>
+      <div class="hidden sm:flex items-center text-[13px] font-medium border border-line rounded-full p-0.5" role="group" aria-label="Idioma">
+        <button class="lang px-2.5 py-1.5 rounded-full" data-lang="es" aria-pressed="true">ES</button>
+        <button class="lang px-2.5 py-1.5 rounded-full" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="quoteBtn" class="relative h-11 w-11 md:w-auto justify-center md:pl-3 md:pr-4 shrink-0 inline-flex items-center gap-2 bg-forest text-white rounded-full text-[13.5px] hover:bg-forest2 transition" aria-controls="drawer">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3h10v13H4zM7 7h4M7 10h4M7 13h2"/></svg>
+        <span class="hidden md:inline" data-i18n="nav.lista">Lista de Cotización</span>
+        <span id="quoteCount" class="absolute -top-1 -right-1 md:static min-w-[22px] h-[22px] px-1.5 rounded-full bg-pine text-ink text-[12px] font-semibold grid place-items-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile nav -->
+<div id="mobileVeil" class="veil fixed inset-0 bg-black/40 z-50"></div>
+<aside id="mobileNav" class="mobile-nav fixed left-0 top-0 bottom-0 w-[86%] max-w-[360px] bg-ivory z-50 overflow-y-auto" aria-label="Menú móvil">
+  <div class="flex items-center justify-between px-5 h-[72px] border-b border-line">
+    <span class="flex items-center gap-2"><svg class="w-8 h-8 shrink-0" viewBox="0 0 48 44" aria-hidden="true"><g stroke="#3B2A17" stroke-width="1.3" stroke-linejoin="round"><path d="M24 2 30.5 13h-13Z" fill="#C9974F"/><path d="M16 17h16l5.5 9.5h-27Z" fill="#B98443"/><path d="M8.5 30h31l6 11H2.5Z" fill="#C9974F"/></g><path d="M23 18.5h2M13 35h3M30 34h4" stroke="#8A5A2B" stroke-width=".8"/><path d="m12.5 30.5 8 8L41 11" fill="none" stroke="#08795B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="leading-none"><span class="block font-[Jost] font-bold text-[#782F1A] text-[22px] tracking-[.01em] leading-[.9]">Bagaro</span><span class="flex items-center gap-1.5 mt-1"><span class="h-[3px] flex-1 bg-[#08795B]"></span><span class="text-[#08795B] text-[12px] sm:text-[13px] tracking-[.14em] leading-none">Maderas</span></span></span></span>
+    <button id="menuClose" class="w-11 h-11 grid place-items-center" aria-label="Cerrar menú"><svg width="18" height="18" stroke="currentColor" stroke-width="1.6"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+  </div>
+  <nav class="px-5 py-4 text-[17px]">
+    <div class="acc border-b border-line">
+      <button class="acc-btn w-full flex justify-between items-center py-4"><span data-i18n="nav.productos">Productos</span><span class="acc-ic transition text-pine text-2xl leading-none">+</span></button>
+      <div class="acc-body"><ul class="overflow-hidden text-[15px] text-ink/75" id="mProducts"></ul></div>
+    </div>
+    <div class="acc border-b border-line">
+      <button class="acc-btn w-full flex justify-between items-center py-4"><span data-i18n="nav.servicios">Servicios</span><span class="acc-ic transition text-pine text-2xl leading-none">+</span></button>
+      <div class="acc-body"><ul class="overflow-hidden text-[15px] text-ink/75" id="mServices"></ul></div>
+    </div>
+    <a href="#certificaciones" class="mlink block py-4 border-b border-line" data-i18n="nav.sust">Sustentabilidad</a>
+    <a href="#historia" class="mlink block py-4 border-b border-line" data-i18n="nav.hist">Nuestra Historia</a>
+    <a href="#contacto" class="mlink block py-4 border-b border-line" data-i18n="nav.contacto">Contacto</a>
+    <div class="flex gap-2 mt-6" role="group" aria-label="Idioma">
+      <button class="lang px-4 py-2 border border-line rounded-full text-sm" data-lang="es" aria-pressed="true">Español</button>
+      <button class="lang px-4 py-2 border border-line rounded-full text-sm" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </nav>
+</aside>
+
+<main>
+<!-- 3. HERO -->
+<section class="relative" aria-roledescription="carrusel" aria-label="Destacados">
+  <div id="hero" class="hero no-scrollbar h-[78vh] min-h-[520px] max-h-[860px]" tabindex="0"></div>
+  <div class="absolute bottom-6 sm:bottom-10 left-0 right-0">
+    <div class="max-w-site mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div id="heroDots" class="flex items-center gap-2"></div>
+      <div class="flex items-center gap-2">
+        <span id="heroNum" class="text-white/80 text-sm tabular-nums mr-2">01 / 04</span>
+        <button id="heroPrev" class="w-11 h-11 rounded-full border border-white/40 text-white grid place-items-center hover:bg-white/10" aria-label="Anterior">←</button>
+        <button id="heroNext" class="w-11 h-11 rounded-full border border-white/40 text-white grid place-items-center hover:bg-white/10" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. LÍNEAS DE PRODUCTO -->
+<section id="lineas" class="max-w-site mx-auto px-4 sm:px-6 pt-20 sm:pt-28">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-10 reveal">
+    <div>
+      <p class="eyebrow text-pine2" data-i18n="lines.eyebrow">Líneas de producto</p>
+      <h2 class="text-[34px] sm:text-[46px] leading-[1.05] mt-3 max-w-[16ch]" data-i18n="lines.title">Madera de pino radiata para cada etapa del proyecto</h2>
+    </div>
+    <a href="#catalogo" class="text-[14px] border-b border-ink pb-1 hover:text-forest hover:border-forest" data-i18n="lines.all">Ver todo el catálogo</a>
+  </div>
+  <div id="lineGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+</section>
+
+<!-- 5. HISTORIA -->
+<section id="historia" class="max-w-site mx-auto px-4 sm:px-6 py-24 sm:py-32">
+  <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+      <p class="eyebrow text-pine2" data-i18n="hist.eyebrow">Nuestra historia y trayectoria</p>
+      <h2 class="text-[34px] sm:text-[48px] leading-[1.05] mt-3" data-i18n="hist.title">Una familia, un bosque y setenta años trabajando la madera</h2>
+      <p class="mt-6 text-[17px] leading-relaxed text-ink/80" data-i18n="hist.p1">Agrícola y Forestal Bagaro nació en 1955, fundada por José Basauri Achútegui con un objetivo claro: producir y comercializar madera de pino radiata y especies nativas para distintos mercados. Hoy sigue siendo una empresa 100% familiar, controlada por la familia Basauri.</p>
+      <p class="mt-4 text-[17px] leading-relaxed text-ink/80" data-i18n="hist.p2">Nuestro trabajo parte en el vivero y continúa con el manejo sustentable de las plantaciones hasta la cosecha. De ahí, la madera llega a nuestros aserraderos en el sur de Chile, donde se seca, cepilla, une, moldura y pinta para clientes en Chile, América, Asia y Europa.</p>
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-8 mt-10 pt-10 border-t border-line">
+        <div><dt class="text-[13px] text-ink/60" data-i18n="hist.s1">Fundación</dt><dd class="font-serif text-[44px] leading-none mt-2 text-forest">1955</dd></div>
+        <div><dt class="text-[13px] text-ink/60" data-i18n="hist.s2">Hectáreas de bosque propio</dt><dd class="font-serif text-[44px] leading-none mt-2 text-forest">+5.000</dd></div>
+        <div><dt class="text-[13px] text-ink/60" data-i18n="hist.s3">Aserraderos en dos regiones</dt><dd class="font-serif text-[44px] leading-none mt-2 text-forest">2</dd></div>
+        <div><dt class="text-[13px] text-ink/60" data-i18n="hist.s4">Ventas de exportación</dt><dd class="font-serif text-[44px] leading-none mt-2 text-pine2">49%</dd></div>
+      </dl>
+    </div>
+    <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+      <figure class="col-span-12 reveal">
+        <img src="img/bagaro2.jpg" alt="Vista aérea de la planta industrial Bagaro junto a la Ruta 5 Sur en Mulchén" class="w-full aspect-[16/10] object-cover" loading="lazy">
+        <figcaption class="text-[13px] text-ink/60 mt-3" data-i18n="hist.cap1">Planta Masti-Gane, Ruta 5 Sur km 527, Mulchén, Región del Biobío.</figcaption>
+      </figure>
+      <figure class="col-span-7 col-start-6 -mt-2 sm:-mt-24 relative reveal">
+        <img src="img/predio.jpg" alt="Bosque de pino radiata visto desde abajo en un predio de la empresa" class="w-full aspect-[4/5] object-cover border-[6px] sm:border-[10px] border-ivory" loading="lazy">
+        <figcaption class="text-[13px] text-ink/60 mt-3" data-i18n="hist.cap2">Plantaciones propias bajo manejo forestal responsable.</figcaption>
+      </figure>
+      <ol class="col-span-12 sm:col-span-5 sm:row-start-2 sm:col-start-1 sm:-mt-0 self-end grid gap-6 text-[15px] reveal" id="timeline"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6. SELECTOR DE GRADOS -->
+<section id="grados" class="bg-white border-y border-line">
+  <div class="max-w-site mx-auto px-4 sm:px-6 py-20 sm:py-24 text-center">
+    <p class="eyebrow text-pine2 reveal" data-i18n="grades.eyebrow">Elige un grado</p>
+    <h2 class="text-[32px] sm:text-[44px] leading-[1.05] mt-3 reveal" data-i18n="grades.title">Grados y terminaciones</h2>
+    <p class="text-ink/70 mt-4 max-w-[56ch] mx-auto reveal" data-i18n="grades.sub">Selecciona una calidad para ver los productos que la ofrecen. Clasificamos cada pieza según su rendimiento en cortes limpios.</p>
+    <div id="swatches" class="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-8 sm:gap-x-10"></div>
+    <p id="gradeNote" class="mt-10 text-[15px] text-ink/75 max-w-[60ch] mx-auto min-h-[48px]" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- 7. CATÁLOGO -->
+<section id="catalogo" class="max-w-site mx-auto px-4 sm:px-6 py-20 sm:py-28">
+  <div class="flex flex-wrap items-end justify-between gap-6 mb-8">
+    <div class="reveal">
+      <p class="eyebrow text-pine2" data-i18n="cat.eyebrow">Catálogo destacado</p>
+      <h2 class="text-[34px] sm:text-[46px] leading-[1.05] mt-3" data-i18n="cat.title">Productos y especificaciones</h2>
+    </div>
+    <p class="text-[14px] text-ink/60"><span id="catCount">8</span> <span data-i18n="cat.count">productos</span></p>
+  </div>
+  <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 sm:mx-0 sm:px-0" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+  <div id="activeGrade" class="hidden mt-4 text-[14px]"></div>
+  <div id="catGrid" class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12 mt-8"></div>
+  <p id="catEmpty" class="hidden text-center text-ink/60 py-16" data-i18n="cat.empty">No hay productos con esa combinación. Prueba otro filtro.</p>
+  <p class="text-[12.5px] text-ink/50 mt-12" data-i18n="cat.note">Especificaciones referenciales. Escuadrías, largos y humedad se confirman con el área comercial según cada pedido.</p>
+</section>
+
+<!-- 8. SERVICIOS -->
+<section id="servicios" class="bg-forest text-white">
+  <div class="max-w-site mx-auto px-4 sm:px-6 pt-20 sm:pt-28 pb-6">
+    <p class="eyebrow text-pine reveal" data-i18n="svc.eyebrow">División industrial y servicios</p>
+    <h2 class="text-[34px] sm:text-[48px] leading-[1.05] mt-3 max-w-[20ch] reveal" data-i18n="svc.title">Capacidad productiva propia, del aserrío al despacho</h2>
+  </div>
+  <div id="banners" class="max-w-site mx-auto px-4 sm:px-6 pb-20 sm:pb-28 grid gap-6 mt-8"></div>
+</section>
+
+<!-- 9. MERCADOS Y CERTIFICACIONES -->
+<section id="certificaciones" class="max-w-site mx-auto px-4 sm:px-6 py-20 sm:py-28">
+  <div class="grid lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-5 reveal">
+      <p class="eyebrow text-pine2" data-i18n="mk.eyebrow">Mercados y certificaciones</p>
+      <h2 class="text-[34px] sm:text-[46px] leading-[1.05] mt-3" data-i18n="mk.title">Sustentabilidad que se puede verificar</h2>
+      <p class="mt-5 text-[17px] text-ink/75 leading-relaxed" data-i18n="mk.p">Los recursos forestales deben manejarse pensando en las generaciones presentes y futuras. Por eso nuestras operaciones cuentan con certificación nacional e internacional y una gestión activa de prevención de riesgos.</p>
+      <div class="mt-10">
+        <p class="text-[13px] text-ink/60 mb-3" data-i18n="mk.split">Distribución de ventas</p>
+        <div class="flex h-14 text-[14px] font-medium">
+          <div class="bg-forest text-white flex items-center px-4" style="width:51%"><span data-i18n="mk.nac">Nacional</span>&nbsp;51%</div>
+          <div class="bg-pine text-ink flex items-center px-4" style="width:49%"><span data-i18n="mk.exp">Exportación</span>&nbsp;49%</div>
+        </div>
+        <ul class="grid grid-cols-2 gap-3 mt-6" id="markets"></ul>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="flex justify-between items-center mb-4">
+        <p class="text-[13px] text-ink/60" data-i18n="mk.certs">Certificaciones y estándares</p>
+        <div class="flex gap-2">
+          <button id="certPrev" class="w-11 h-11 rounded-full border border-line grid place-items-center hover:border-forest" aria-label="Anterior">←</button>
+          <button id="certNext" class="w-11 h-11 rounded-full border border-line grid place-items-center hover:border-forest" aria-label="Siguiente">→</button>
+        </div>
+      </div>
+      <div id="certs" class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory" tabindex="0" aria-label="Certificaciones"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CONFIANZA -->
+<section class="bg-white border-y border-line">
+  <div class="max-w-site mx-auto px-4 sm:px-6 py-16 sm:py-20 grid md:grid-cols-3 gap-10 md:gap-0 md:divide-x divide-line" id="trust"></div>
+</section>
+
+<!-- CTA -->
+<section class="relative overflow-hidden">
+  <img src="img/flyer-bodega.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-ink/70"></div>
+  <div class="relative max-w-site mx-auto px-4 sm:px-6 py-24 text-white text-center reveal">
+    <h2 class="text-[34px] sm:text-[52px] leading-[1.05] max-w-[18ch] mx-auto" data-i18n="cta.title">¿Tienes un proyecto o un pedido de exportación?</h2>
+    <p class="mt-4 text-white/80 max-w-[52ch] mx-auto" data-i18n="cta.p">Arma tu lista con productos, escuadrías y cantidades. Nuestro equipo comercial te responde con disponibilidad, precio y plazo.</p>
+    <button class="open-quote mt-8 h-12 px-8 bg-pine text-ink font-medium tracking-wide hover:bg-white transition" data-i18n="cta.btn">Abrir lista de cotización</button>
+  </div>
+</section>
+</main>
+
+<!-- 11. FOOTER -->
+<footer id="contacto" class="bg-forest2 text-white/80">
+  <div class="max-w-site mx-auto px-4 sm:px-6 pt-20 pb-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <div class="inline-flex items-center gap-3 bg-ivory px-5 py-4"><svg class="w-11 h-11 shrink-0" viewBox="0 0 48 44" aria-hidden="true"><g stroke="#3B2A17" stroke-width="1.3" stroke-linejoin="round"><path d="M24 2 30.5 13h-13Z" fill="#C9974F"/><path d="M16 17h16l5.5 9.5h-27Z" fill="#B98443"/><path d="M8.5 30h31l6 11H2.5Z" fill="#C9974F"/></g><path d="M23 18.5h2M13 35h3M30 34h4" stroke="#8A5A2B" stroke-width=".8"/><path d="m12.5 30.5 8 8L41 11" fill="none" stroke="#08795B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="leading-none"><span class="block font-[Jost] font-bold text-[#782F1A] text-[30px] tracking-[.01em] leading-[.9]">Bagaro</span><span class="flex items-center gap-1.5 mt-1"><span class="h-[3px] flex-1 bg-[#08795B]"></span><span class="text-[#08795B] text-[12px] sm:text-[13px] tracking-[.14em] leading-none">Maderas</span></span></span></div>
+        <p class="font-serif italic text-pine mt-4">Agrícola y Forestal Bagaro SpA</p>
+        <p class="mt-5 text-[15px] leading-relaxed max-w-[40ch]" data-i18n="ft.about">Empresa familiar dedicada a la producción, remanufactura y exportación de madera de pino radiata desde 1955.</p>
+        <div class="flex gap-3 mt-6">
+          <a href="https://www.linkedin.com/" class="h-11 px-4 border border-white/25 inline-flex items-center gap-2 text-[14px] hover:border-pine hover:text-white">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+          <a href="#" class="h-11 px-4 border border-white/25 inline-flex items-center text-[14px] hover:border-pine hover:text-white" data-i18n="ft.portal">Portal clientes</a>
+        </div>
+      </div>
+      <div class="lg:col-span-3 text-[15px] leading-relaxed">
+        <p class="eyebrow text-pine mb-4" data-i18n="ft.offices">Oficinas centrales</p>
+        <p>Av. Providencia 1308, Piso 4, Of. B<br>Providencia, Santiago</p>
+        <p class="mt-4"><span data-i18n="ft.hours">Lunes a viernes</span><br>08:30 – 18:00 h</p>
+        <p class="mt-4">bagaro@bagaro.cl<br>www.bagaro.cl</p>
+      </div>
+      <div class="lg:col-span-3 text-[15px] leading-relaxed">
+        <p class="eyebrow text-pine mb-4" data-i18n="ft.ops">Operaciones industriales</p>
+        <p class="text-white">Planta Masti-Gane</p>
+        <p>Ruta 5 Sur km 527, Mulchén<br>Región del Biobío · +56 43 297 1071</p>
+        <p class="text-white mt-4">Planta Panguipulli</p>
+        <p>Camino Panguipulli–Lanco km 5<br>Región de Los Ríos · +56 63 231 1520</p>
+      </div>
+      <div class="lg:col-span-2 text-[15px]">
+        <p class="eyebrow text-pine mb-4" data-i18n="ft.links">Enlaces</p>
+        <ul class="grid gap-2.5">
+          <li><a href="#catalogo" class="hover:text-white" data-i18n="ft.l1">Catálogo</a></li>
+          <li><a href="#certificaciones" class="hover:text-white" data-i18n="ft.l2">Certificaciones</a></li>
+          <li><a href="#trust" class="hover:text-white" data-i18n="ft.l3">Política de Calidad</a></li>
+          <li><a href="#servicios" class="hover:text-white" data-i18n="ft.l4">Servicios</a></li>
+          <li><button class="open-quote hover:text-white text-left" data-i18n="ft.l5">Contacto y cotización</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-16 pt-6 border-t border-white/15 flex flex-wrap gap-4 justify-between text-[13px] text-white/55">
+      <p>© <span id="yr"></span> Agrícola y Forestal Bagaro SpA</p>
+      <p>FSC® C007582 · Acuerdo de Producción Limpia · CChC</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SEARCH -->
+<div id="search" class="veil fixed inset-0 z-[60] bg-ivory/98 backdrop-blur" role="dialog" aria-modal="true" aria-label="Buscar">
+  <div class="max-w-[860px] mx-auto px-4 sm:px-6 pt-10">
+    <div class="flex items-center gap-3 border-b-2 border-ink pb-3">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 5 5"/></svg>
+      <input id="searchInput" type="search" class="flex-1 bg-transparent outline-none font-serif text-[26px] sm:text-[34px] placeholder:text-ink/30" placeholder="Busca producto, grado o medida (ej. 2x4)" autocomplete="off">
+      <button id="searchClose" class="w-11 h-11 grid place-items-center" aria-label="Cerrar búsqueda"><svg width="18" height="18" stroke="currentColor" stroke-width="1.6"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+    </div>
+    <div class="flex flex-wrap gap-2 mt-4 text-[13px]" id="searchSuggest"></div>
+    <ul id="searchResults" class="mt-6 divide-y divide-line max-h-[65vh] overflow-y-auto"></ul>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal veil fixed inset-0 z-[60] bg-black/50 grid place-items-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-panel bg-ivory w-full max-w-[980px] max-h-[92vh] overflow-y-auto grid md:grid-cols-2 relative">
+    <button id="modalClose" class="absolute right-3 top-3 z-10 w-11 h-11 bg-white/90 rounded-full grid place-items-center" aria-label="Cerrar ficha"><svg width="16" height="16" stroke="currentColor" stroke-width="1.6"><path d="m2 2 12 12M14 2 2 14"/></svg></button>
+    <div class="relative bg-line min-h-[260px]"><img id="mImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover"></div>
+    <div class="p-6 sm:p-9" id="mBody"></div>
+  </div>
+</div>
+
+<!-- DRAWER -->
+<div id="drawerVeil" class="veil fixed inset-0 bg-black/40 z-[55]"></div>
+<aside id="drawer" class="drawer fixed right-0 top-0 bottom-0 w-full max-w-[460px] bg-ivory z-[56] flex flex-col shadow-2xl" aria-label="Lista de cotización" aria-hidden="true">
+  <div class="flex items-center justify-between px-6 h-[72px] border-b border-line shrink-0">
+    <div>
+      <p class="font-serif text-[22px]" data-i18n="dr.title">Lista de Cotización</p>
+      <p class="text-[12.5px] text-ink/55"><span id="drCount">0</span> <span data-i18n="dr.items">ítems</span></p>
+    </div>
+    <button id="drawerClose" class="w-11 h-11 grid place-items-center" aria-label="Cerrar lista"><svg width="18" height="18" stroke="currentColor" stroke-width="1.6"><path d="m3 3 12 12M15 3 3 15"/></svg></button>
+  </div>
+  <div class="flex-1 overflow-y-auto" id="drScroll">
+    <div id="drEmpty" class="px-6 py-16 text-center">
+      <p class="font-serif text-[22px]" data-i18n="dr.empty">Tu lista está vacía</p>
+      <p class="text-ink/60 mt-2 text-[15px]" data-i18n="dr.emptyp">Agrega productos desde el catálogo o desde una ficha técnica.</p>
+      <a href="#catalogo" class="close-drawer inline-block mt-6 h-11 leading-[44px] px-6 border border-ink text-[14px] hover:bg-ink hover:text-white" data-i18n="dr.go">Ir al catálogo</a>
+    </div>
+    <ul id="drList" class="divide-y divide-line px-6"></ul>
+    <form id="quoteForm" name="cotizacion" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="hidden px-6 py-6 border-t border-line bg-white grid gap-3" novalidate>
+      <input type="hidden" name="form-name" value="cotizacion"><input type="hidden" name="productos" id="fProductos"><p class="hidden"><label>No llenar <input name="bot-field"></label></p>
+      <p class="font-serif text-[19px]" data-i18n="dr.data">Datos de contacto</p>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="grid gap-1 text-[13px] col-span-2 sm:col-span-1"><span data-i18n="f.name">Nombre *</span><input required name="nombre" class="h-11 px-3 border border-line bg-ivory focus:border-forest outline-none"></label>
+        <label class="grid gap-1 text-[13px] col-span-2 sm:col-span-1"><span data-i18n="f.company">Empresa *</span><input required name="empresa" class="h-11 px-3 border border-line bg-ivory focus:border-forest outline-none"></label>
+        <label class="grid gap-1 text-[13px] col-span-2 sm:col-span-1"><span data-i18n="f.email">Correo *</span><input required type="email" name="correo" class="h-11 px-3 border border-line bg-ivory focus:border-forest outline-none"></label>
+        <label class="grid gap-1 text-[13px] col-span-2 sm:col-span-1"><span data-i18n="f.phone">Teléfono</span><input type="tel" name="telefono" class="h-11 px-3 border border-line bg-ivory focus:border-forest outline-none"></label>
+        <label class="grid gap-1 text-[13px] col-span-2 sm:col-span-1"><span data-i18n="f.type">Tipo de cliente</span>
+          <select name="tipo" class="h-11 px-3 border border-line bg-ivory focus:border-forest outline-none">
+            <option>Constructora</option><option>Mueblería / fabricante</option><option>Distribuidor</option><option>Importador</option><option>Otro</option>
+          </select></label>
+        <label class="grid gap-1 text-[13px] col-span-2 sm:col-span-1"><span data-i18n="f.dest">Destino de despacho</span><input name="destino" placeholder="Ciudad / país" class="h-11 px-3 border border-line bg-ivory focus:border-forest outline-none"></label>
+        <label class="grid gap-1 text-[13px] col-span-2"><span data-i18n="f.msg">Comentarios</span><textarea name="mensaje" rows="3" class="px-3 py-2 border border-line bg-ivory focus:border-forest outline-none"></textarea></label>
+      </div>
+      <p id="formErr" class="hidden text-[13px] text-red-700" data-i18n="f.err">Completa nombre, empresa y un correo válido.</p>
+    </form>
+    <div id="sent" class="hidden px-6 py-12 text-center">
+      <div class="w-14 h-14 rounded-full bg-forest text-white grid place-items-center mx-auto text-2xl">✓</div>
+      <p id="sTitle" class="font-serif text-[24px] mt-5">Solicitud preparada</p>
+      <p id="sP" class="text-ink/65 mt-2 text-[15px]">Tu solicitud quedó lista para el equipo comercial. Puedes copiarla o enviarla por correo a bagaro@bagaro.cl.</p>
+      <pre id="sentText" class="text-left text-[12.5px] bg-white border border-line p-4 mt-5 whitespace-pre-wrap max-h-[220px] overflow-y-auto"></pre>
+      <div class="flex flex-wrap justify-center gap-2 mt-4">
+        <button id="copyBtn" class="h-11 px-5 bg-forest text-white text-[14px]" data-i18n="s.copy">Copiar solicitud</button>
+        <a id="mailBtn" href="mailto:bagaro@bagaro.cl" class="h-11 px-5 border border-ink text-[14px] inline-flex items-center" data-i18n="s.mail">Abrir en correo</a>
+        <button id="newQuote" class="h-11 px-5 text-[14px] underline" data-i18n="s.new">Nueva solicitud</button>
+      </div>
+    </div>
+  </div>
+  <div id="drFoot" class="hidden border-t border-line p-5 shrink-0 bg-ivory">
+    <button id="sendQuote" class="w-full h-12 bg-forest text-white tracking-wide hover:bg-forest2" data-i18n="dr.send">Enviar solicitud de cotización</button>
+    <p class="text-[12px] text-ink/50 mt-2 text-center" data-i18n="dr.foot">Sin compromiso. Respuesta comercial en 24–48 h hábiles.</p>
+  </div>
+</aside>
+
+<div id="toast" class="toast fixed bottom-5 inset-x-4 mx-auto w-fit max-w-[560px] z-[70] bg-ink text-white px-5 py-3 text-[14px] shadow-xl flex items-center gap-3" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let lang='es';
+try{lang=localStorage.getItem('bg-lang')||'es'}catch(e){}
+const T=(es,en)=>lang==='en'&&en?en:es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- DATA ---------- */
+const GRADES=[
+ {id:'clear',cls:'g-clear',es:'Pino Radiata Clear',en:'Radiata Pine Clear',d:'Madera libre de nudos en sus cuatro caras (Selecta / 4 caras limpias), para usos con caras visibles largas.',de:'Knot-free on four faces (Select / 4 clear faces), for long visible faces.'},
+ {id:'csb',cls:'g-csb',es:'C Select & Better',en:'C Select & Better',d:'Grado de remanufactura: cada pieza recupera al menos 90% de su largo en cortes limpios en la mejor cara.',de:'Remanufacturing grade: at least 90% of each piece\'s length in clear cuts on the best face.'},
+ {id:'kd',cls:'g-kd',es:'Seca en Cámara (KD)',en:'Kiln Dried (KD)',d:'Madera secada en cámara con control de humedad, estable dimensionalmente y lista para cepillar o remanufacturar.',de:'Kiln dried with moisture control, dimensionally stable and ready for planing or remanufacturing.'},
+ {id:'fj',cls:'g-fj',es:'Finger Joint Pintado',en:'Primed Finger Joint',d:'Piezas clear unidas por dedos y pintadas con imprimante, para molduras, cielos, forros y mueblería.',de:'Finger-jointed clear pieces with primer, for mouldings, ceilings, linings and furniture.'},
+ {id:'bruta',cls:'g-bruta',es:'Dimensionada Bruta',en:'Rough Sawn',d:'Madera aserrada verde o seca sin cepillar, en grados Mill Run, Lateral País o Industrial según el uso.',de:'Green or dried sawn lumber, unplaned, in Mill Run, Lateral or Industrial grades depending on use.'}
+];
+const CATS=[
+ {id:'aserrada',es:'Madera Aserrada',en:'Sawn Lumber'},
+ {id:'cepillada',es:'Madera Cepillada',en:'Planed Lumber'},
+ {id:'molduras',es:'Molduras',en:'Mouldings'},
+ {id:'fj',es:'Finger Joint',en:'Finger Joint'},
+ {id:'clear',es:'Madera Select & Better',en:'Select & Better'},
+ {id:'muebleria',es:'Componentes de Mueblería',en:'Furniture Components'}
+];
+const SERVICES=[
+ {id:'secado',es:'Secado en Cámara',en:'Kiln Drying'},
+ {id:'cepillado',es:'Cepillado y Perfilado',en:'Planing & Profiling'},
+ {id:'maquila',es:'Servicios de Maquila',en:'Contract Processing'}
+];
+const P=[
+ {id:'p1',cat:'aserrada',grades:['bruta'],tag:'Exportación',tagEn:'Export',img:'bagaro7-sm.jpg',alt:'bagaro8-sm.jpg',
+  es:'Madera Aserrada Verde Dimensionada',en:'Green Sawn Dimension Lumber',
+  sh:'Pino radiata aserrado en verde, por paquetes, para construcción, embalaje e industria.',shEn:'Green sawn radiata pine in packages, for construction, packaging and industry.',
+  hum:'Verde (sobre 30%)',humEn:'Green (over 30%)',esc:['1x4','1x6','2x3','2x4','2x6','2x8','2x10','3x3','4x4'],largos:'2,40 a 4,88 m',
+  usos:'Construcción, embalaje, pallets, remanufactura',usosEn:'Construction, packaging, pallets, remanufacturing',grado:'Mill Run / Lateral País / Industrial'},
+ {id:'p2',cat:'aserrada',grades:['kd','bruta'],tag:'Certificado FSC',tagEn:'FSC Certified',img:'flyer-bodega.jpg',alt:'flyer-camara.jpg',
+  es:'Madera Dimensionada Seca KD',en:'Kiln Dried Dimension Lumber',
+  sh:'Secada en cámara con humedad controlada, sin cepillar. Stock en bodega para despacho inmediato.',shEn:'Kiln dried with controlled moisture, unplaned. Warehouse stock for prompt dispatch.',
+  hum:'10% – 14% (KD)',humEn:'10% – 14% (KD)',esc:['1x4','1x6','1x8','2x2','2x3','2x4','2x6','2x8'],largos:'2,40 a 4,88 m',
+  usos:'Remanufactura, mueblería, construcción interior',usosEn:'Remanufacturing, furniture, interior construction',grado:'Lateral Mueblería (COL) / Mill Run'},
+ {id:'p3',cat:'cepillada',grades:['kd'],tag:'Certificado FSC',tagEn:'FSC Certified',img:'bagaro3-sm.jpg',alt:'flyer-veta.jpg',
+  es:'Madera Cepillada Seca 4 Caras',en:'Kiln Dried Planed Lumber S4S',
+  sh:'Cepillada a cuatro caras y cantos redondeados, lista para obra y terminaciones.',shEn:'Surfaced four sides with eased edges, ready for site work and finishes.',
+  hum:'10% – 14% (KD)',humEn:'10% – 14% (KD)',esc:['1x2','1x3','1x4','1x6','2x2','2x3','2x4','2x6'],largos:'3,20 / 3,60 / 4,00 m',
+  usos:'Tabiquería, revestimientos, estructura liviana',usosEn:'Framing, cladding, light structures',grado:'Lateral Mueblería / Selecta'},
+ {id:'p4',cat:'molduras',grades:['csb','clear'],tag:'Exportación',tagEn:'Export',img:'bagaro4-sm.jpg',alt:'bagaro6-sm.jpg',
+  es:'Molduras C Select & Better',en:'C Select & Better Mouldings',
+  sh:'Perfiles de pino radiata clear: guardapolvos, junquillos, cornisas y marcos de puertas.',shEn:'Clear radiata pine profiles: baseboards, stops, crown and door casings.',
+  hum:'8% – 12% (KD)',humEn:'8% – 12% (KD)',esc:['Guardapolvo 14x70','Junquillo 12x19','Cornisa 20x45','Pilastra 12x45','Perfil a pedido'],largos:'2,40 a 4,88 m',
+  usos:'Terminaciones de interior, puertas y ventanas',usosEn:'Interior finishes, doors and windows',grado:'Moulding & Better / 90% Clear'},
+ {id:'p5',cat:'fj',grades:['fj','clear'],tag:'Exportación',tagEn:'Export',img:'bagaro6-sm.jpg',alt:'bagaro4-sm.jpg',
+  es:'Finger Joint Pintado (Primed)',en:'Primed Finger Joint Boards',
+  sh:'Boards y molduras finger joint con imprimante blanco, de largo continuo y sin defectos.',shEn:'Finger-jointed boards and mouldings with white primer, long lengths and defect-free.',
+  hum:'8% – 12% (KD)',humEn:'8% – 12% (KD)',esc:['1x2','1x3','1x4','1x6','1x8','Perfil a pedido'],largos:'Hasta 4,88 m (largo continuo)',
+  usos:'Cielos, forros, molduras, muebles',usosEn:'Ceilings, linings, mouldings, furniture',grado:'Finger Joint Clear'},
+ {id:'p6',cat:'clear',grades:['clear','csb'],tag:'A Pedido',tagEn:'Made to order',img:'flyer-veta.jpg',alt:'bagaro7-sm.jpg',
+  es:'Blanks & Boards Clear',en:'Clear Blanks & Boards',
+  sh:'Piezas selectas de caras limpias para remanufactura, puertas y ventanas.',shEn:'Select clear-faced pieces for remanufacturing, doors and windows.',
+  hum:'8% – 12% (KD)',humEn:'8% – 12% (KD)',esc:['5/4x4','5/4x6','6/4x6','8/4x6','Corte a medida'],largos:'Fijos o aleatorios',
+  usos:'Puertas, ventanas, mueblería fina',usosEn:'Doors, windows, fine furniture',grado:'Selecta / 4 caras limpias'},
+ {id:'p7',cat:'muebleria',grades:['kd','csb'],tag:'Nacional',tagEn:'Domestic',img:'flyer-paquetes.jpg',alt:'bagaro3-sm.jpg',
+  es:'Componentes para Mueblería',en:'Furniture Components',
+  sh:'Madera lateral mueblería (COL) seca, sin médula ni peca negra, en cortes limpios de 200 mm o más.',shEn:'Kiln dried furniture lateral grade (COL), no pith or black spots, clear cuts of 200 mm or more.',
+  hum:'8% – 12% (KD)',humEn:'8% – 12% (KD)',esc:['1x4','1x6','5/4x4','5/4x6','Piezas cortadas'],largos:'Según despiece',
+  usos:'Fabricantes de muebles, cocinas y closets',usosEn:'Furniture, kitchen and closet makers',grado:'Lateral Mueblería (COL) / Mueblería 90%'},
+ {id:'p8',cat:'cepillada',grades:['kd'],tag:'Estructural',tagEn:'Structural',img:'flyer-equipo.jpg',alt:'bagaro2-sm.jpg',
+  es:'Madera Estructural Certificada',en:'Certified Structural Lumber',
+  sh:'Clasificada mecánicamente. Primera empresa habilitada en el proyecto INFOR de madera estructural certificada.',shEn:'Machine graded. First company qualified under the INFOR certified structural timber project.',
+  hum:'Máx. 19% (KD)',humEn:'Max. 19% (KD)',esc:['2x3','2x4','2x6','2x8','2x10'],largos:'2,40 a 4,88 m',
+  usos:'Estructura de viviendas, techumbres, vigas',usosEn:'House framing, roofs, beams',grado:'Clase estructural por clasificación mecánica'}
+];
+const LINES=[
+ {es:'Madera Aserrada',en:'Sawn Lumber',img:'bagaro7-sm.jpg',cat:'aserrada'},
+ {es:'Cepillada & Seca',en:'Planed & Dried',img:'flyer-bodega.jpg',cat:'cepillada'},
+ {es:'Molduras & Terminaciones',en:'Mouldings & Finishes',img:'bagaro4-sm.jpg',cat:'molduras'},
+ {es:'Finger Joint',en:'Finger Joint',img:'bagaro6-sm.jpg',cat:'fj'},
+ {es:'Clear / Select & Better',en:'Clear / Select & Better',img:'flyer-veta.jpg',cat:'clear'},
+ {es:'Servicios de Maquila',en:'Contract Processing',img:'bagaro3-sm.jpg',cat:'svc'}
+];
+const SLIDES=[
+ {img:'bagaro1.jpg',k:'Mulchén · Región del Biobío',ke:'Mulchén · Biobío Region',t:'Tradición forestal y remanufactura de precisión',te:'Forestry tradition and precision remanufacturing',p:'Producimos, secamos y remanufacturamos madera de pino radiata desde 1955.',pe:'We have produced, dried and remanufactured radiata pine since 1955.'},
+ {img:'predio.jpg',k:'Bosques propios',ke:'Our own forests',t:'Del vivero a la cosecha, con manejo responsable',te:'From nursery to harvest, responsibly managed',p:'Más de 5.000 hectáreas de plantaciones con certificación FSC®.',pe:'Over 5,000 hectares of FSC® certified plantations.',pos:'50% 30%'},
+ {img:'bagaro7.jpg',k:'Planta de remanufactura',ke:'Remanufacturing plant',t:'Madera terminada, clasificada pieza a pieza',te:'Finished lumber, graded piece by piece',p:'Cepillado, finger joint, moldurado y pintado bajo estándares de exportación.',pe:'Planing, finger jointing, moulding and priming to export standards.'},
+ {img:'bagaro8.jpg',k:'Abastecimiento asegurado',ke:'Secure supply',t:'Materia prima propia para cada pedido',te:'Our own raw material for every order',p:'Canchas de trozos abastecidas por empresas relacionadas del grupo.',pe:'Log yards supplied by the group\'s related companies.'}
+];
+const TIMELINE=[
+ {y:'1955',es:'José Basauri Achútegui funda la empresa para producir y comercializar madera.',en:'José Basauri Achútegui founds the company to produce and sell lumber.'},
+ {y:'Sur de Chile',ye:'Southern Chile',es:'Aserraderos en Mulchén (Biobío) y Panguipulli (Los Ríos), abastecidos por bosques propios.',en:'Sawmills in Mulchén (Biobío) and Panguipulli (Los Ríos), supplied by our own forests.'},
+ {y:'Remanufactura',ye:'Remanufacturing',es:'Secado, cepillado, finger joint, moldurado y pintado para productos de alto valor.',en:'Drying, planing, finger jointing, moulding and priming for high-value products.'},
+ {y:'Hoy',ye:'Today',es:'Exportación a Asia, Latinoamérica y EE. UU., y madera estructural certificada.',en:'Exports to Asia, Latin America and the USA, plus certified structural lumber.'}
+];
+const BANNERS=[
+ {img:'bagaro2.jpg',es:'Planta de Secado y Cepillado',en:'Drying & Planing Plant',
+  p:'Cámaras de secado con control de humedad y líneas de cepillado que permiten secar toda nuestra producción, verde e impregnada, y ofrecer el servicio a terceros.',
+  pe:'Kilns with moisture control and planing lines that dry our entire output, green and impregnated, and serve third parties.',
+  specs:['Ampliación de secado de 1.275 m³ (proyecto 2017–2018)','Secado de madera verde e impregnada','Cepillado 4 caras y perfilado','Servicio de secado y cepillado a terceros'],
+  specsEn:['1,275 m³ drying expansion (2017–2018 project)','Drying of green and impregnated lumber','S4S planing and profiling','Drying and planing service for third parties']},
+ {img:'bagaro6.jpg',es:'Remanufactura y Molduras',en:'Remanufacturing & Mouldings',
+  p:'Líneas de finger joint, moldurado y pintado que aprovechan mejor la materia prima y obtienen más madera clear por metro cúbico.',
+  pe:'Finger joint, moulding and priming lines that make better use of raw material and yield more clear lumber per cubic metre.',
+  specs:['Finger joint y boards pintados','Molduras C Select & Better y Moulding & Better','Blanks, boards y componentes de mueblería','Perfiles a pedido según plano del cliente'],
+  specsEn:['Finger joint and primed boards','C Select & Better and Moulding & Better profiles','Blanks, boards and furniture components','Custom profiles to customer drawings']},
+ {img:'bagaro1.jpg',es:'Exportación y Logística Global',en:'Export & Global Logistics',
+  p:'Gestión comercial enfocada en relaciones de largo plazo, con despacho marítimo desde puertos de la zona centro-sur hacia Asia, Latinoamérica y Estados Unidos.',
+  pe:'Commercial management focused on long-term relationships, with ocean freight from south-central ports to Asia, Latin America and the USA.',
+  specs:['Paquetes rotulados y zunchados para contenedor','Documentación de exportación y cadena de custodia FSC®','Abastecimiento nacional a Santiago y regiones','Bodega de almacenamiento en Santiago'],
+  specsEn:['Labelled, strapped packages for containers','Export documents and FSC® chain of custody','Domestic supply to Santiago and regions','Storage warehouse in Santiago']}
+];
+const CERTS=[
+ {t:'FSC®',st:'Licencia FSC® C007582',ste:'License FSC® C007582',p:'Manejo forestal y cadena de custodia certificados por el Forest Stewardship Council®.',pe:'Forest management and chain of custody certified by the Forest Stewardship Council®.'},
+ {t:'APL',st:'Acuerdo de Producción Limpia',ste:'Clean Production Agreement',p:'Compromiso con la eficiencia en el uso de recursos y la reducción de impactos ambientales.',pe:'Commitment to resource efficiency and lower environmental impact.'},
+ {t:'CChC',st:'Protocolos de seguridad',ste:'Safety protocols',p:'Gestión de prevención de riesgos laborales bajo los protocolos de la Cámara Chilena de la Construcción.',pe:'Occupational risk prevention under Chilean Chamber of Construction protocols.'},
+ {t:'INFOR',st:'Madera estructural certificada',ste:'Certified structural lumber',p:'Primera empresa habilitada para producir madera estructural certificada por clasificación mecánica.',pe:'First company qualified to produce machine-graded certified structural lumber.'},
+ {t:'Grados',te:'Grades',st:'Clasificación rigurosa',ste:'Rigorous grading',p:'Selecta, Remanufactura 90%, Lateral Mueblería, Mill Run, Lateral País e Industrial.',pe:'Select, 90% Remanufacturing, Furniture Lateral, Mill Run, Lateral and Industrial.'}
+];
+const MARKETS=[{es:'Chile',en:'Chile'},{es:'EE. UU.',en:'USA'},{es:'Latinoamérica',en:'Latin America'},{es:'Asia',en:'Asia'}];
+const TRUST=[
+ {ic:'<path d="M12 3c3 3 6 4 9 4v5c0 5-4 8-9 9-5-1-9-4-9-9V7c3 0 6-1 9-4Z"/><path d="m8 12 3 3 5-6"/>',es:'Calidad Certificada',en:'Certified Quality',p:'Control de humedad, clasificación rigurosa pieza a pieza y estándares de exportación en cada paquete.',pe:'Moisture control, piece-by-piece grading and export standards in every package.'},
+ {ic:'<path d="M2 16h14V6H2zM16 10h4l2 3v3h-6"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',es:'Logística Integral',en:'End-to-end Logistics',p:'Abastecimiento nacional a Santiago y regiones, y despacho marítimo internacional en contenedor.',pe:'Domestic supply to Santiago and regions, and international container shipping.'},
+ {ic:'<path d="M4 5h16v11H8l-4 4Z"/><path d="M8 9h8M8 12h5"/>',es:'Atención Comercial Directa',en:'Direct Sales Support',p:'Asesoría técnica para proyectos, constructoras, mueblerías, distribuidores e importadores.',pe:'Technical advice for projects, builders, furniture makers, distributors and importers.'}
+];
+const I18N={en:{
+ topbar:'<span class="sm:hidden">Radiata pine <span class="text-pine mx-1.5">|</span> FSC® <span class="text-pine mx-1.5">|</span> Export</span><span class="hidden sm:inline">Radiata pine lumber production &amp; export <span class="text-pine mx-2">|</span> FSC® certified <span class="text-pine mx-2">|</span> Domestic &amp; international shipping</span>',
+ 'nav.productos':'Products','nav.servicios':'Services','nav.sust':'Sustainability','nav.hist':'Our History','nav.contacto':'Contact','nav.lista':'Quote List','nav.vercat':'View full catalogue →',
+ 'lines.eyebrow':'Product lines','lines.title':'Radiata pine lumber for every stage of your project','lines.all':'View full catalogue',
+ 'hist.eyebrow':'Our history','hist.title':'One family, one forest and seventy years of working wood',
+ 'hist.p1':'Agrícola y Forestal Bagaro was founded in 1955 by José Basauri Achútegui with a clear goal: to produce and sell radiata pine and native hardwood lumber for different markets. Today it remains a 100% family business, owned by the Basauri family.',
+ 'hist.p2':'Our work starts in the nursery and continues with sustainable plantation management through harvest. From there, logs reach our sawmills in southern Chile, where lumber is dried, planed, jointed, moulded and primed for customers in Chile, the Americas, Asia and Europe.',
+ 'hist.s1':'Founded','hist.s2':'Hectares of own forest','hist.s3':'Sawmills in two regions','hist.s4':'Export share of sales',
+ 'hist.cap1':'Masti-Gane plant, Route 5 South km 527, Mulchén, Biobío Region.','hist.cap2':'Own plantations under responsible forest management.',
+ 'grades.eyebrow':'Choose a grade','grades.title':'Grades and finishes','grades.sub':'Select a quality to see the products that offer it. Every piece is graded by its clear-cut yield.',
+ 'cat.eyebrow':'Featured catalogue','cat.title':'Products and specifications','cat.count':'products','cat.empty':'No products match that combination. Try another filter.','cat.note':'Specifications are for reference. Sizes, lengths and moisture are confirmed by our sales team for each order.',
+ 'svc.eyebrow':'Industrial division &amp; services','svc.title':'Our own production capacity, from sawmill to shipment',
+ 'mk.eyebrow':'Markets &amp; certifications','mk.title':'Sustainability you can verify','mk.p':'Forest resources must be managed for present and future generations. That is why our operations hold national and international certification and active occupational risk management.','mk.split':'Sales distribution','mk.nac':'Domestic','mk.exp':'Export','mk.certs':'Certifications and standards',
+ 'cta.title':'Have a project or an export order?','cta.p':'Build your list with products, sizes and quantities. Our sales team will reply with availability, price and lead time.','cta.btn':'Open quote list',
+ 'ft.about':'Family company producing, remanufacturing and exporting radiata pine lumber since 1955.','ft.portal':'Customer portal','ft.offices':'Head office','ft.hours':'Monday to Friday','ft.ops':'Industrial operations','ft.links':'Links','ft.l1':'Catalogue','ft.l2':'Certifications','ft.l3':'Quality Policy','ft.l4':'Services','ft.l5':'Contact &amp; quote',
+ 'dr.title':'Quote List','dr.items':'items','dr.empty':'Your list is empty','dr.emptyp':'Add products from the catalogue or a spec sheet.','dr.go':'Go to catalogue','dr.data':'Contact details','dr.send':'Send quote request','dr.foot':'No obligation. Sales reply within 24–48 business hours.',
+ 'f.name':'Name *','f.company':'Company *','f.email':'Email *','f.phone':'Phone','f.type':'Customer type','f.dest':'Delivery destination','f.msg':'Comments','f.err':'Please fill in name, company and a valid email.',
+ 's.title':'Request ready','s.p':'Your request is ready for our sales team. Copy it or email it to bagaro@bagaro.cl.','s.copy':'Copy request','s.mail':'Open in email','s.new':'New request'
+}};
+const ES={};$$('[data-i18n]').forEach(el=>{ES[el.dataset.i18n]=el.innerHTML});
+const L=(o,k='es',ke='en')=>lang==='en'&&o[ke]?o[ke]:o[k];
+const catName=id=>{const c=CATS.find(c=>c.id===id);return c?L(c):''};
+
+/* ---------- STATE ---------- */
+let quote=[];try{quote=JSON.parse(localStorage.getItem('bg-quote')||'[]')}catch(e){}
+let fCat='all',fGrade=null;
+const save=()=>{try{localStorage.setItem('bg-quote',JSON.stringify(quote))}catch(e){}};
+
+/* ---------- RENDER ---------- */
+function renderNav(){
+  const li=(href,txt,attr='')=>`<li><a href="${href}" ${attr} class="mlink block py-2.5 hover:text-forest">${esc(txt)}</a></li>`;
+  $('#ddProducts').innerHTML=`<li class="eyebrow text-pine2 mb-2">${T('Productos','Products')}</li>`+CATS.map(c=>`<li><a href="#catalogo" data-cat="${c.id}" class="catlink flex justify-between py-2 border-b border-line/70 hover:text-forest"><span>${esc(L(c))}</span><span class="text-pine">→</span></a></li>`).join('');
+  $('#ddServices').innerHTML=SERVICES.map(s=>`<li><a href="#servicios" class="block py-2.5 border-b border-line/70 hover:text-forest">${esc(L(s))}</a></li>`).join('');
+  $('#mProducts').innerHTML=CATS.map(c=>`<li><a href="#catalogo" data-cat="${c.id}" class="catlink mlink block py-2.5 pl-3">${esc(L(c))}</a></li>`).join('')+'<li class="h-3"></li>';
+  $('#mServices').innerHTML=SERVICES.map(s=>`<li><a href="#servicios" class="mlink block py-2.5 pl-3">${esc(L(s))}</a></li>`).join('')+'<li class="h-3"></li>';
+}
+function renderHero(){
+  $('#hero').innerHTML=SLIDES.map((s,i)=>`<div class="slide" role="group" aria-label="${i+1} / ${SLIDES.length}">
+    <img src="img/${s.img}" alt="" style="object-position:${s.pos||'50% 50%'}" ${i?'loading="lazy"':'fetchpriority="high"'}>
+    <div class="shade"></div>
+    <div class="relative h-full max-w-site mx-auto px-4 sm:px-6 flex flex-col justify-center text-white">
+      <p class="eyebrow text-pine">${esc(L(s,'k','ke'))}</p>
+      <h${i?2:1} class="font-serif text-[33px] min-[400px]:text-[38px] sm:text-[60px] lg:text-[72px] leading-[1.02] mt-4 max-w-[15ch] uppercase tracking-[.01em] font-normal">${esc(L(s,'t','te'))}</h${i?2:1}>
+      <p class="mt-5 text-[17px] sm:text-[19px] text-white/85 max-w-[44ch]">${esc(L(s,'p','pe'))}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#catalogo" class="h-12 px-7 inline-flex items-center bg-white text-ink tracking-[.12em] text-[13px] font-medium hover:bg-pine transition">${T('EXPLORAR CATÁLOGO','EXPLORE CATALOGUE')}</a>
+        <button class="open-quote h-12 px-7 inline-flex items-center border border-white/60 tracking-[.12em] text-[13px] hover:bg-white/10">${T('COTIZAR','REQUEST A QUOTE')}</button>
+      </div>
+    </div></div>`).join('');
+  $('#heroDots').innerHTML=SLIDES.map((_,i)=>`<button class="dot" aria-label="${T('Ir a diapositiva','Go to slide')} ${i+1}" data-i="${i}"></button>`).join('');
+  heroIdx=0;markHero();
+}
+function renderLines(){
+  $('#lineGrid').innerHTML=LINES.map(l=>`<a href="${l.cat==='svc'?'#servicios':'#catalogo'}" data-cat="${l.cat==='svc'?'':l.cat}" class="line-card catlink group block reveal">
+    <div class="relative aspect-[3/4] overflow-hidden bg-line"><img src="img/${l.img}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy"><span class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent"></span></div>
+    <div class="flex items-center justify-between mt-3 gap-2"><h3 class="font-serif text-[18px] sm:text-[19px] leading-tight">${esc(L(l))}</h3><span class="text-pine2 group-hover:translate-x-1 transition">→</span></div></a>`).join('');
+}
+function renderTimeline(){
+  $('#timeline').innerHTML=TIMELINE.map(t=>`<li class="border-l-2 border-pine pl-4"><p class="font-serif text-[20px] text-forest">${esc(L(t,'y','ye'))}</p><p class="text-ink/75 mt-1">${esc(L(t))}</p></li>`).join('');
+}
+function renderSwatches(){
+  $('#swatches').innerHTML=GRADES.map(g=>`<button class="swatch-btn flex flex-col items-center gap-3 w-[112px]" data-g="${g.id}" aria-pressed="${fGrade===g.id}">
+    <span class="sw ${g.cls}"></span><span class="text-[14px] leading-tight">${esc(L(g))}</span></button>`).join('');
+  const g=GRADES.find(x=>x.id===fGrade);
+  $('#gradeNote').innerHTML=g?`<strong class="font-medium">${esc(L(g))}.</strong> ${esc(L(g,'d','de'))} <a href="#catalogo" class="underline text-forest whitespace-nowrap">${T('Ver productos','See products')} ↓</a>`:T('Toca una muestra para filtrar el catálogo.','Tap a sample to filter the catalogue.');
+}
+function renderChips(){
+  const all=[{id:'all',es:'Todos',en:'All'},...CATS];
+  $('#chips').innerHTML=all.map(c=>`<button class="chip shrink-0 h-11 px-5 rounded-full border text-[14px] transition ${fCat===c.id?'bg-ink text-white border-ink':'border-line bg-white hover:border-ink'}" data-cat="${c.id}" aria-pressed="${fCat===c.id}">${esc(L(c))}</button>`).join('');
+  const g=GRADES.find(x=>x.id===fGrade);
+  $('#activeGrade').classList.toggle('hidden',!g);
+  if(g)$('#activeGrade').innerHTML=`${T('Grado','Grade')}: <span class="inline-flex items-center gap-2 bg-forest text-white px-3 py-1.5 rounded-full"><span class="w-4 h-4 rounded-full ${g.cls}"></span>${esc(L(g))}<button class="clear-grade ml-1" aria-label="${T('Quitar filtro de grado','Clear grade filter')}">✕</button></span>`;
+}
+function tagCls(t){return t==='Exportación'?'bg-forest text-white':t==='Certificado FSC'?'bg-white text-forest border border-forest/30':t==='A Pedido'?'bg-pine text-ink':'bg-ink text-white'}
+function renderCatalog(){
+  const list=P.filter(p=>(fCat==='all'||p.cat===fCat)&&(!fGrade||p.grades.includes(fGrade)));
+  $('#catCount').textContent=list.length;
+  $('#catEmpty').classList.toggle('hidden',list.length>0);
+  $('#catGrid').innerHTML=list.map(p=>{const inQ=quote.some(q=>q.id===p.id);return `<article class="pcard group">
+    <button class="open-spec block w-full text-left" data-id="${p.id}" aria-label="${T('Ver ficha','View spec sheet')}: ${esc(L(p))}">
+      <div class="relative aspect-[4/5] overflow-hidden bg-line">
+        <img src="img/${p.img}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <img src="img/${p.alt}" alt="" class="alt absolute inset-0 w-full h-full object-cover" loading="lazy">
+        <span class="absolute top-3 left-3 text-[11.5px] tracking-[.08em] uppercase px-2.5 py-1 ${tagCls(p.tag)}">${esc(L(p,'tag','tagEn'))}</span>
+        <span class="absolute bottom-3 left-3 right-3 bg-white/95 text-ink text-[13px] py-2.5 text-center opacity-0 group-hover:opacity-100 transition">${T('Ver detalle de veta y ficha','See grain detail & specs')}</span>
+      </div>
+    </button>
+    <p class="text-[12.5px] text-ink/55 mt-4">${esc(catName(p.cat))} · Pino radiata</p>
+    <h3 class="font-serif text-[20px] leading-snug mt-1">${esc(L(p))}</h3>
+    <p class="text-[14px] text-ink/65 mt-1.5 line-clamp-2">${esc(L(p,'sh','shEn'))}</p>
+    <div class="flex gap-2 mt-4">
+      <button class="open-spec flex-1 h-11 border border-ink text-[13px] tracking-wide hover:bg-ink hover:text-white transition" data-id="${p.id}">${T('Ver Ficha / Cotizar','Specs / Quote')}</button>
+      <button class="add-q w-11 h-11 grid place-items-center ${inQ?'bg-forest text-white':'bg-pine/25 hover:bg-pine'} transition" data-id="${p.id}" aria-label="${T('Agregar a cotización','Add to quote')}">${inQ?'✓':'+'}</button>
+    </div></article>`}).join('');
+}
+function renderBanners(){
+  $('#banners').innerHTML=BANNERS.map((b,i)=>`<article class="acc grid md:grid-cols-12 bg-forest2/60 border border-white/10 overflow-hidden reveal">
+    <div class="md:col-span-5 ${i%2?'md:order-2':''} relative min-h-[220px] md:min-h-[340px]"><img src="img/${b.img}" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy"></div>
+    <div class="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
+      <p class="text-pine font-serif text-[15px]">0${i+1}</p>
+      <h3 class="text-[28px] sm:text-[36px] leading-[1.08] mt-2">${esc(L(b))}</h3>
+      <p class="text-white/75 mt-4 max-w-[58ch]">${esc(L(b,'p','pe'))}</p>
+      <div class="acc-body"><ul class="overflow-hidden grid sm:grid-cols-2 gap-x-6 text-[14.5px]">${(lang==='en'?b.specsEn:b.specs).map(s=>`<li class="border-t border-white/15 py-3 mt-0 first:mt-5 [&:nth-child(2)]:sm:mt-5 flex gap-2"><span class="text-pine">—</span>${esc(s)}</li>`).join('')}</ul></div>
+      <button class="acc-btn self-start mt-6 h-11 px-6 border border-white/40 text-[13px] tracking-[.1em] uppercase hover:bg-white hover:text-forest transition inline-flex items-center gap-3" aria-expanded="false">${T('Ver especificaciones','View specifications')} <span class="acc-ic transition text-lg leading-none">+</span></button>
+    </div></article>`).join('');
+}
+function renderCerts(){
+  $('#certs').innerHTML=CERTS.map(c=>`<article class="snap-start shrink-0 w-[78%] sm:w-[300px] bg-white border border-line p-7 flex flex-col">
+    <div class="w-16 h-16 rounded-full border-2 border-forest grid place-items-center font-serif text-forest text-[17px]">${esc(L(c,'t','te'))}</div>
+    <h3 class="font-serif text-[22px] mt-6 leading-tight">${esc(L(c,'st','ste'))}</h3>
+    <p class="text-[14.5px] text-ink/70 mt-3">${esc(L(c,'p','pe'))}</p></article>`).join('');
+  $('#markets').innerHTML=MARKETS.map(m=>`<li class="border border-line bg-white py-4 text-center font-serif text-[18px]">${esc(L(m))}</li>`).join('');
+}
+function renderTrust(){
+  $('#trust').innerHTML=TRUST.map(t=>`<div class="md:px-10 first:md:pl-0 last:md:pr-0 reveal">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E3F2B" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">${t.ic}</svg>
+    <h3 class="font-serif text-[24px] mt-5">${esc(L(t))}</h3>
+    <p class="text-ink/70 mt-2 text-[15.5px] leading-relaxed">${esc(L(t,'p','pe'))}</p></div>`).join('');
+}
+function renderQuote(){
+  const n=quote.length;
+  $('#quoteCount').textContent=n;$('#drCount').textContent=n;
+  const sent=!$('#sent').classList.contains('hidden');
+  $('#drEmpty').classList.toggle('hidden',n>0||sent);
+  $('#quoteForm').classList.toggle('hidden',!n||sent);
+  $('#drFoot').classList.toggle('hidden',!n||sent);
+  $('#drList').classList.toggle('hidden',sent);
+  $('#drList').innerHTML=quote.map((q,i)=>{const p=P.find(x=>x.id===q.id);if(!p)return'';return `<li class="py-5 flex gap-4">
+    <img src="img/${p.img}" alt="" class="w-20 h-24 object-cover shrink-0 bg-line">
+    <div class="flex-1">
+      <div class="flex justify-between gap-2"><p class="font-serif text-[17px] leading-snug">${esc(L(p))}</p>
+      <button class="rm-q w-9 h-9 -mt-1 -mr-2 grid place-items-center text-ink/50 hover:text-ink" data-i="${i}" aria-label="${T('Quitar','Remove')}">✕</button></div>
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        <label class="text-[12px] text-ink/60 grid gap-1">${T('Escuadría','Size')}<select class="q-esc h-10 px-2 border border-line bg-white text-ink" data-i="${i}">${p.esc.map(e=>`<option ${e===q.esc?'selected':''}>${esc(e)}</option>`).join('')}</select></label>
+        <label class="text-[12px] text-ink/60 grid gap-1">${T('Cantidad','Quantity')}<span class="flex"><input type="number" min="1" value="${q.qty}" class="q-qty h-10 w-full px-2 border border-line bg-white text-ink" data-i="${i}" inputmode="numeric"><select class="q-unit h-10 px-1 border border-l-0 border-line bg-white text-ink text-[14px]" data-i="${i}">${['m³','pzas','paq.','MBF'].map(u=>`<option ${u===q.unit?'selected':''}>${u}</option>`).join('')}</select></span></label>
+      </div></div></li>`}).join('');
+}
+function renderAll(){
+  document.documentElement.lang=lang;
+  $$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;el.innerHTML=lang==='en'&&I18N.en[k]?I18N.en[k]:ES[k]});
+  $$('.lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $$('.lang').forEach(b=>b.classList.toggle('bg-forest',b.dataset.lang===lang));
+  $$('.lang').forEach(b=>{b.classList.toggle('text-white',b.dataset.lang===lang)});
+  $('#searchInput').placeholder=T('Busca producto, grado o medida (ej. 2x4)','Search product, grade or size (e.g. 2x4)');
+  renderNav();renderHero();renderLines();renderTimeline();renderSwatches();renderChips();renderCatalog();renderBanners();renderCerts();renderTrust();renderQuote();
+  observeReveal();
+}
+
+/* ---------- HERO ---------- */
+let heroIdx=0,heroTimer=null;
+const hero=$('#hero');
+function markHero(){
+  $$('#heroDots .dot').forEach((d,i)=>d.setAttribute('aria-current',i===heroIdx));
+  $('#heroNum').textContent=String(heroIdx+1).padStart(2,'0')+' / '+String(SLIDES.length).padStart(2,'0');
+}
+function goHero(i){heroIdx=(i+SLIDES.length)%SLIDES.length;hero.scrollTo({left:heroIdx*hero.clientWidth,behavior:'smooth'});markHero()}
+hero.addEventListener('scroll',()=>{const i=Math.round(hero.scrollLeft/hero.clientWidth);if(i!==heroIdx){heroIdx=i;markHero()}},{passive:true});
+$('#heroPrev').onclick=()=>{goHero(heroIdx-1);restartHero()};
+$('#heroNext').onclick=()=>{goHero(heroIdx+1);restartHero()};
+$('#heroDots').onclick=e=>{const d=e.target.closest('.dot');if(d){goHero(+d.dataset.i);restartHero()}};
+hero.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();goHero(heroIdx+1);restartHero()}if(e.key==='ArrowLeft'){e.preventDefault();goHero(heroIdx-1);restartHero()}});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function restartHero(){clearInterval(heroTimer);if(!reduce)heroTimer=setInterval(()=>goHero(heroIdx+1),6500)}
+hero.addEventListener('pointerenter',()=>clearInterval(heroTimer));
+hero.addEventListener('pointerleave',restartHero);
+
+/* ---------- FILTERS ---------- */
+function setCat(c){fCat=c||'all';renderChips();renderCatalog()}
+function setGrade(g){fGrade=fGrade===g?null:g;renderSwatches();renderChips();renderCatalog()}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const cl=t.closest('.catlink');if(cl&&cl.dataset.cat){setCat(cl.dataset.cat);closeMenu()}
+  const chip=t.closest('.chip');if(chip)setCat(chip.dataset.cat);
+  const sw=t.closest('.swatch-btn');if(sw)setGrade(sw.dataset.g);
+  if(t.closest('.clear-grade'))setGrade(fGrade);
+  const sp=t.closest('.open-spec');if(sp)openSpec(sp.dataset.id);
+  const ad=t.closest('.add-q');if(ad)addQuote(ad.dataset.id);
+  const rm=t.closest('.rm-q');if(rm){quote.splice(+rm.dataset.i,1);save();renderQuote();renderCatalog()}
+  if(t.closest('.open-quote'))openDrawer();
+  if(t.closest('.close-drawer'))closeDrawer();
+  const ab=t.closest('.acc-btn');if(ab){const a=ab.closest('.acc');a.classList.toggle('open');ab.setAttribute('aria-expanded',a.classList.contains('open'))}
+  if(t.closest('.mlink'))closeMenu();
+  const lb=t.closest('.lang');if(lb&&lb.dataset.lang!==lang){lang=lb.dataset.lang;try{localStorage.setItem('bg-lang',lang)}catch(err){}renderAll()}
+  const sr=t.closest('.s-res');if(sr){closeSearch();openSpec(sr.dataset.id)}
+  const ss=t.closest('.s-sug');if(ss){$('#searchInput').value=ss.dataset.q;runSearch()}
+});
+
+/* ---------- QUOTE ---------- */
+function addQuote(id,escSel,qty,unit){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  const ex=quote.find(q=>q.id===id&&(!escSel||q.esc===escSel));
+  if(ex){ex.qty=+ex.qty+(+qty||1)}else quote.push({id,esc:escSel||p.esc[0],qty:+qty||1,unit:unit||'m³'});
+  save();resetSent();renderQuote();renderCatalog();
+  toast(`${esc(L(p))} ${T('agregado a tu lista','added to your list')}`,true);
+  const b=$('#quoteBtn');b.animate?.([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:400});
+}
+$('#drList').addEventListener('change',e=>{
+  const i=+e.target.dataset.i;if(isNaN(i)||!quote[i])return;
+  if(e.target.matches('.q-esc'))quote[i].esc=e.target.value;
+  if(e.target.matches('.q-qty'))quote[i].qty=Math.max(1,+e.target.value||1);
+  if(e.target.matches('.q-unit'))quote[i].unit=e.target.value;
+  save();
+});
+let lastFocus=null;
+function openDrawer(){lastFocus=document.activeElement;$('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#drawerVeil').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#drawerClose').focus(),50)}
+function closeDrawer(){$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');$('#drawerVeil').classList.remove('open');document.body.style.overflow='';lastFocus?.focus?.()}
+$('#quoteBtn').onclick=openDrawer;$('#drawerClose').onclick=closeDrawer;$('#drawerVeil').onclick=closeDrawer;
+function resetSent(){$('#sent').classList.add('hidden')}
+$('#sendQuote').onclick=async()=>{
+  const f=$('#quoteForm'),d=Object.fromEntries(new FormData(f));
+  const ok=d.nombre.trim()&&d.empresa.trim()&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo.trim());
+  $('#formErr').classList.toggle('hidden',ok);
+  if(!ok){f.querySelector(':invalid,input[name=nombre]')?.focus();return}
+  const lines=quote.map((q,i)=>{const p=P.find(x=>x.id===q.id);return `${i+1}. ${p.es} | ${q.esc} | ${q.qty} ${q.unit}`});
+  const txt=`SOLICITUD DE COTIZACIÓN – MADERAS BAGARO\n\nNombre: ${d.nombre}\nEmpresa: ${d.empresa}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono||'-'}\nTipo de cliente: ${d.tipo}\nDestino: ${d.destino||'-'}\n\nProductos:\n${lines.join('\n')}\n\nComentarios: ${d.mensaje||'-'}`;
+  $('#sentText').textContent=txt;$('#fProductos').value=lines.join('\n');
+  const btn=$('#sendQuote');btn.disabled=true;btn.style.opacity=.6;
+  let sentOk=false;
+  try{if(location.protocol.startsWith('http')&&!/claude\.ai|claudeusercontent/.test(location.host)){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});sentOk=r.ok}}catch(err){}
+  btn.disabled=false;btn.style.opacity='';
+  $('#sTitle').textContent=sentOk?T('Solicitud enviada','Request sent'):T('Solicitud preparada','Request ready');
+  $('#sP').textContent=sentOk?T('Recibimos tu solicitud. Nuestro equipo comercial te contactará en 24–48 h hábiles. Puedes guardar una copia:','We received your request. Our sales team will contact you within 24–48 business hours. Keep a copy:'):T('Tu solicitud quedó lista para el equipo comercial. Puedes copiarla o enviarla por correo a bagaro@bagaro.cl.','Your request is ready for our sales team. Copy it or email it to bagaro@bagaro.cl.');
+  $('#mailBtn').href='mailto:bagaro@bagaro.cl?subject='+encodeURIComponent('Solicitud de cotización – '+d.empresa)+'&body='+encodeURIComponent(txt);
+  $('#sent').classList.remove('hidden');renderQuote();$('#drScroll').scrollTop=0;
+};
+$('#copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('#sentText').textContent);toast(T('Solicitud copiada','Request copied'))}catch(e){toast(T('No se pudo copiar. Selecciona el texto manualmente.','Could not copy. Select the text manually.'))}};
+$('#newQuote').onclick=()=>{quote=[];save();$('#quoteForm').reset();resetSent();renderQuote();renderCatalog()};
+
+/* ---------- MODAL ---------- */
+let modalId=null;
+function openSpec(id){
+  const p=P.find(x=>x.id===id);if(!p)return;modalId=id;lastFocus=document.activeElement;
+  $('#mImg').src='img/'+p.alt.replace('-sm','');$('#mImg').alt=L(p);
+  const row=(k,v)=>`<div class="grid grid-cols-[120px_1fr] gap-3 py-3 border-b border-line text-[14.5px]"><dt class="text-ink/55">${k}</dt><dd>${v}</dd></div>`;
+  $('#mBody').innerHTML=`<span class="text-[11.5px] tracking-[.08em] uppercase px-2.5 py-1 ${tagCls(p.tag)}">${esc(L(p,'tag','tagEn'))}</span>
+    <h3 id="mTitle" class="font-serif text-[30px] sm:text-[34px] leading-[1.08] mt-4">${esc(L(p))}</h3>
+    <p class="text-ink/70 mt-3">${esc(L(p,'sh','shEn'))}</p>
+    <dl class="mt-6 border-t border-line">
+      ${row(T('Especie','Species'),'Pino radiata (<i>Pinus radiata</i>)')}
+      ${row(T('Grado','Grade'),esc(p.grado))}
+      ${row(T('Humedad','Moisture'),esc(L(p,'hum','humEn')))}
+      ${row(T('Largos','Lengths'),esc(p.largos))}
+      ${row(T('Usos','Uses'),esc(L(p,'usos','usosEn')))}
+      ${row(T('Origen','Origin'),T('Plantas Mulchén y Panguipulli, Chile','Mulchén and Panguipulli plants, Chile'))}
+    </dl>
+    <p class="text-[13px] text-ink/55 mt-6 mb-2">${T('Escuadrías disponibles','Available sizes')}</p>
+    <div class="flex flex-wrap gap-2" id="mEsc" role="radiogroup">${p.esc.map((e,i)=>`<button class="m-esc h-10 px-3.5 border text-[14px] ${i?'border-line bg-white':'border-forest bg-forest text-white'}" role="radio" aria-checked="${!i}">${esc(e)}</button>`).join('')}</div>
+    <div class="flex gap-2 mt-6">
+      <label class="sr-only" for="mQty">${T('Cantidad','Quantity')}</label>
+      <input id="mQty" type="number" min="1" value="1" class="w-24 h-12 px-3 border border-line bg-white" inputmode="numeric">
+      <select id="mUnit" class="h-12 px-2 border border-line bg-white" aria-label="${T('Unidad','Unit')}"><option>m³</option><option>pzas</option><option>paq.</option><option>MBF</option></select>
+      <button id="mAdd" class="flex-1 h-12 bg-forest text-white tracking-wide hover:bg-forest2">${T('Agregar a Cotización','Add to Quote')}</button>
+    </div>
+    <p class="text-[12px] text-ink/50 mt-3">${T('Valores referenciales. Confirmamos disponibilidad y especificación final al cotizar.','Reference values. Availability and final specs confirmed at quotation.')}</p>`;
+  $('#modal').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#modalClose').focus(),50);
+}
+function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow='';lastFocus?.focus?.()}
+$('#modalClose').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{
+  if(e.target.id==='modal')closeModal();
+  const b=e.target.closest('.m-esc');if(b){$$('.m-esc').forEach(x=>{const on=x===b;x.setAttribute('aria-checked',on);x.className=`m-esc h-10 px-3.5 border text-[14px] ${on?'border-forest bg-forest text-white':'border-line bg-white'}`})}
+  if(e.target.closest('#mAdd')){const sel=$('.m-esc[aria-checked=true]')?.textContent;addQuote(modalId,sel,$('#mQty').value,$('#mUnit').value);closeModal();openDrawer()}
+});
+
+/* ---------- SEARCH ---------- */
+function openSearch(){lastFocus=document.activeElement;$('#search').classList.add('open');document.body.style.overflow='hidden';
+  $('#searchSuggest').innerHTML=['2x4','Finger joint','Molduras','KD','Clear','1x6'].map(s=>`<button class="s-sug h-9 px-3 rounded-full border border-line bg-white hover:border-ink" data-q="${s}">${s}</button>`).join('');
+  runSearch();setTimeout(()=>$('#searchInput').focus(),60)}
+function closeSearch(){$('#search').classList.remove('open');document.body.style.overflow=''}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function runSearch(){
+  const q=norm($('#searchInput').value.trim());
+  const res=!q?P:P.filter(p=>norm([p.es,p.en,p.sh,p.grado,catName(p.cat),p.esc.join(' '),p.grades.map(g=>GRADES.find(x=>x.id===g).es).join(' '),p.tag].join(' ')).includes(q));
+  $('#searchResults').innerHTML=res.length?res.map(p=>`<li><button class="s-res w-full flex items-center gap-4 py-3 text-left hover:bg-white" data-id="${p.id}">
+    <img src="img/${p.img}" alt="" class="w-16 h-16 object-cover shrink-0"><span class="flex-1"><span class="block font-serif text-[18px]">${esc(L(p))}</span>
+    <span class="block text-[13px] text-ink/55">${esc(catName(p.cat))} · ${esc(p.esc.slice(0,5).join(', '))}</span></span><span class="text-pine2">→</span></button></li>`).join('')
+    :`<li class="py-8 text-ink/60">${T('Sin resultados. Escríbenos y lo fabricamos a pedido.','No results. Contact us and we can make it to order.')}</li>`;
+}
+$('#searchBtn').onclick=openSearch;$('#searchClose').onclick=closeSearch;$('#searchInput').addEventListener('input',runSearch);
+
+/* ---------- MENU ---------- */
+function openMenu(){$('#mobileNav').classList.add('open');$('#mobileVeil').classList.add('open');$('#menuBtn').setAttribute('aria-expanded','true')}
+function closeMenu(){$('#mobileNav').classList.remove('open');$('#mobileVeil').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false')}
+$('#menuBtn').onclick=openMenu;$('#menuClose').onclick=closeMenu;$('#mobileVeil').onclick=closeMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer();closeSearch();closeMenu()}});
+
+/* ---------- CERT CAROUSEL ---------- */
+const cs=$('#certs');const step=()=>cs.firstElementChild?.offsetWidth+16||300;
+$('#certPrev').onclick=()=>cs.scrollBy({left:-step(),behavior:'smooth'});
+$('#certNext').onclick=()=>cs.scrollBy({left:step(),behavior:'smooth'});
+cs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')cs.scrollBy({left:step(),behavior:'smooth'});if(e.key==='ArrowLeft')cs.scrollBy({left:-step(),behavior:'smooth'})});
+
+/* ---------- TOAST & REVEAL ---------- */
+let tt;function toast(html,withBtn){const t=$('#toast');t.innerHTML=`<span>${html}</span>`+(withBtn?`<button class="open-quote underline text-pine whitespace-nowrap">${T('Ver lista','View list')}</button>`:'');t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+const revealObs='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');revealObs.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+function observeReveal(){$$('.reveal:not(.in)').forEach(el=>revealObs?revealObs.observe(el):el.classList.add('in'))}
+
+$('#yr').textContent=new Date().getFullYear();
+renderAll();restartHero();
+}
+</script>
+</body>
+</html>
