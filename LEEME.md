@@ -10,3 +10,5 @@ Para recompilar el CSS tras cambiar clases en index.html:
 
 El formulario de cotización hoy prepara la solicitud (copiar / abrir en correo).
 Para producción, conectar el envío a un backend o servicio de formularios.
+
+Sitio publicado: https://maderas-bagaro.netlify.app (deploy automático desde la rama main).
